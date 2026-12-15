@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+  <title>حساب مشروع الفوسفات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>حساب مشروع الفوسفات</h1>
+    <p>متابعة وتسجيل المدفوعات</p>
+  </header>
+
+  <main>
+    <section id="loginSection">
+      <h2>تسجيل الدخول</h2>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required>
+
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required>
+
+        <button type="submit">دخول</button>
+        <p id="loginMessage"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-header">
+        <h2>لوحة التحكم</h2>
+        <button id="logoutButton" type="button">تسجيل الخروج</button>
+      </div>
+
+      <div class="total-card">
+        <p>إجمالي المدفوعات</p>
+        <strong id="totalAmount">0.00 جنيه</strong>
+      </div>
+
+      <section>
+        <h3>إضافة دفعة جديدة</h3>
+        <form id="paymentForm">
+          <label for="amount">المبلغ بالجنيه</label>
+          <input type="number" id="amount" min="0.01" step="0.01" required>
+
+          <label for="paymentDate">تاريخ الدفع</label>
+          <input type="date" id="paymentDate" required>
+
+          <label for="description">وصف الدفعة</label>
+          <input type="text" id="description" maxlength="250"
+                 placeholder="مثال: شراء معدات">
+
+          <label for="receipt">صورة الإيصال</label>
+          <input type="file" id="receipt" accept="image/*,.pdf">
+
+          <button type="submit">حفظ الدفعة</button>
+          <p id="paymentMessage"></p>
+        </form>
+      </section>
+
+      <section>
+        <h3>سجل المدفوعات</h3>
+        <button id="printButton" type="button">طباعة كشف الحساب / PDF</button>
+        <div id="paymentsList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>حساب مشروع الفوسفات</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
