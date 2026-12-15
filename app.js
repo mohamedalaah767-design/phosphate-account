@@ -3,8 +3,8 @@
 // إعداد الاتصال بمشروع Supabase
 // =====================================
 
-const SUPABASE_URL = "ضع رابط مشروع Supabase هنا";
-const SUPABASE_KEY = "ضع Publishable Key هنا";
+const SUPABASE_URL = "https://otqhspkhanrdatgzbaqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8IljIhmgRaO3JCMLNpTyvA_e-xzWXzz";
 
 const { createClient } = supabase;
 
