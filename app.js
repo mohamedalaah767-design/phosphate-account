@@ -30,6 +30,7 @@ const logoutButton = document.getElementById("logoutButton");
 const printButton = document.getElementById("printButton");
 
 let currentUser = null;
+let allPayments = [];
 
 // =====================================
 // رسائل الصفحة
