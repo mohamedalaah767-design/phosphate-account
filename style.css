@@ -1,0 +1,197 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Tahoma, sans-serif;
+  background: #f3f6f5;
+  color: #263b36;
+  direction: rtl;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #123b35, #24745e);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.site-header h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.site-header p {
+  margin: 0;
+  color: #d9eee5;
+}
+
+main {
+  width: min(900px, 94%);
+  margin: 30px auto;
+}
+
+section {
+  background: white;
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+h2, h3 {
+  color: #174b3e;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dfda;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+}
+
+input:focus {
+  outline: 2px solid #72b49a;
+  border-color: #24745e;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  margin-top: 18px;
+  background: #17634f;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #104b3b;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dashboard-header button {
+  margin-top: 0;
+  background: #a83d3d;
+}
+
+.total-card {
+  background: #e5f3ec;
+  border: 1px solid #c8e4d5;
+  text-align: center;
+}
+
+.total-card p {
+  color: #426b58;
+  margin: 0 0 10px;
+}
+
+.total-card strong {
+  display: block;
+  color: #155b42;
+  font-size: 30px;
+}
+
+#paymentsList {
+  overflow-x: auto;
+}
+
+.payment-item {
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #e1e9e5;
+  border-radius: 9px;
+  background: #fafcfb;
+}
+
+.payment-item p {
+  margin: 6px 0;
+}
+
+.payment-item a {
+  color: #17634f;
+}
+
+#loginMessage,
+#paymentMessage {
+  margin-top: 12px;
+  color: #a83d3d;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #71817a;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 23px;
+  }
+
+  main {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  section {
+    padding: 16px;
+  }
+
+  .total-card strong {
+    font-size: 25px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .site-header,
+  #loginSection,
+  #logoutButton,
+  #paymentForm,
+  footer,
+  #printButton {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    margin: 0;
+  }
+
+  section {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
