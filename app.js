@@ -137,7 +137,7 @@ async function loadPayments() {
     console.error(error);
     return;
   }
-
+allPayments = data || [];
   let total = 0;
 
   for (const payment of data) {
