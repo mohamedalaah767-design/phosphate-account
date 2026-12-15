@@ -195,7 +195,48 @@ allPayments = data || [];
 
   paymentsList.innerHTML = items.join("");
 }
+paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
+  button.addEventListener("click", async () => {
+    const payment = allPayments.find(p => p.id === button.dataset.id);
 
+    if (!payment) return;
+
+    const newAmount = prompt("اكتب المبلغ الجديد:", payment.amount);
+    if (newAmount === null) return;
+
+    const amount = Number(newAmount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert("اكتب مبلغ صحيح أكبر من صفر.");
+      return;
+    }
+
+    const newDate = prompt("اكتب التاريخ الجديد (YYYY-MM-DD):", payment.payment_date);
+    if (newDate === null) return;
+
+    const newDescription = prompt("اكتب الوصف الجديد:", payment.description || "");
+    if (newDescription === null) return;
+
+    const { error } = await db
+      .from("payments")
+      .update({
+        amount: amount,
+        payment_date: newDate,
+        description: newDescription
+      })
+      .eq("id", payment.id)
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      alert("تعذر تعديل الدفعة.");
+      console.error(error);
+      return;
+    }
+
+    alert("تم تعديل الدفعة بنجاح.");
+    await loadPayments();
+  });
+});
 // =====================================
 // إضافة دفعة جديدة
 // =====================================
