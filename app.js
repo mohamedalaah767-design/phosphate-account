@@ -187,6 +187,7 @@ async function loadPayments() {
           ${escapeHTML(payment.description || "بدون وصف")}
         </p>
         ${receiptHTML}
+        <button type="button" class="edit-payment-btn" data-id="${escapeHTML(payment.id)}">تعديل الدفعة</button>
       </div>
     `;
   }));
