@@ -188,7 +188,9 @@ allPayments = data || [];
           ${escapeHTML(payment.description || "بدون وصف")}
         </p>
         ${receiptHTML}
-        <button type="button" class="edit-payment-btn" data-id="${escapeHTML(payment.id)}">تعديل الدفعة</button>
+       <button type="button" class="edit-payment-btn" data-id="${escapeHTML(payment.id)}">تعديل الدفعة</button>
+
+<button type="button" class="delete-payment-btn" data-id="${escapeHTML(payment.id)}">حذف الدفعة</button>
       </div>
     `;
   }));
