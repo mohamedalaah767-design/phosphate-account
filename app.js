@@ -194,7 +194,6 @@ allPayments = data || [];
   }));
 
   paymentsList.innerHTML = items.join("");
-}
 paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
   button.addEventListener("click", async () => {
     const payment = allPayments.find(p => p.id === button.dataset.id);
