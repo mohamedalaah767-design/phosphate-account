@@ -370,3 +370,15 @@ db.auth.onAuthStateChange((event, session) => {
 });
 
 checkSession();
+const togglePaymentButton = document.getElementById("togglePaymentFormButton");
+const paymentFormContainer = document.getElementById("paymentFormContainer");
+
+if (togglePaymentButton && paymentFormContainer) {
+  togglePaymentButton.addEventListener("click", function () {
+    paymentFormContainer.hidden = !paymentFormContainer.hidden;
+
+    togglePaymentButton.textContent = paymentFormContainer.hidden
+      ? "+ إضافة دفعة جديدة"
+      : "إغلاق نموذج الإضافة";
+  });
+}
