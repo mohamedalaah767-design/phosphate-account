@@ -238,6 +238,34 @@ paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
     await loadPayments();
   });
 });
+  paymentsList.querySelectorAll(".delete-payment-btn").forEach(button => {
+  button.addEventListener("click", async () => {
+    const payment = allPayments.find(p => p.id === button.dataset.id);
+
+    if (!payment) return;
+
+    const confirmed = confirm(
+      "هل أنت متأكد من حذف هذه الدفعة؟"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await db
+      .from("payments")
+      .delete()
+      .eq("id", payment.id)
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      alert("تعذر حذف الدفعة.");
+      console.error(error);
+      return;
+    }
+
+    alert("تم حذف الدفعة بنجاح.");
+    await loadPayments();
+  });
+});
 }
 // =====================================
 // إضافة دفعة جديدة
