@@ -232,13 +232,13 @@ paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
       return;
     }
 
-    alert("تم تعديل الدفعة بنجاح.");
+        alert("تم تعديل الدفعة بنجاح.");
     await loadPayments();
   });
+}
 });
 // =====================================
 // إضافة دفعة جديدة
-// =====================================
 
 paymentForm.addEventListener("submit", async function(event) {
   event.preventDefault();
