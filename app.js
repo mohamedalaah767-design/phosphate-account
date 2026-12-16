@@ -238,18 +238,15 @@ paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
     await loadPayments();
   });
 });
-  paymentsList.querySelectorAll(".delete-payment-btn").forEach(button => {
+ paymentsList.querySelectorAll(".delete-payment-btn").forEach(button => {
   button.addEventListener("click", async () => {
     const payment = allPayments.find(p => p.id === button.dataset.id);
 
     if (!payment) return;
 
-    const confirmed = confirm(
-      "هل أنت متأكد من حذف هذه الدفعة؟"
-    );
-
+    const confirmed = confirm("هل أنت متأكد من حذف هذه الدفعة؟");
     if (!confirmed) return;
-const receiptPath = payment.receipt_path;
+
     const { error } = await db
       .from("payments")
       .delete()
@@ -262,7 +259,20 @@ const receiptPath = payment.receipt_path;
       return;
     }
 
-    alert("تم حذف الدفعة بنجاح.");
+    if (payment.receipt_path) {
+      const { error: receiptError } = await db.storage
+        .from("payment-receipts")
+        .remove([payment.receipt_path]);
+
+      if (receiptError) {
+        alert("تم حذف الدفعة، لكن تعذر حذف الإيصال.");
+        console.error(receiptError);
+        await loadPayments();
+        return;
+      }
+    }
+
+    alert("تم حذف الدفعة والإيصال بنجاح.");
     await loadPayments();
   });
 });
