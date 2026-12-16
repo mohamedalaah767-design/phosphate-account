@@ -249,7 +249,7 @@ paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
     );
 
     if (!confirmed) return;
-
+const receiptPath = payment.receipt_path;
     const { error } = await db
       .from("payments")
       .delete()
