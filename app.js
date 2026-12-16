@@ -199,7 +199,6 @@ allPayments = data || [];
 paymentsList.querySelectorAll(".edit-payment-btn").forEach(button => {
   button.addEventListener("click", async () => {
     const payment = allPayments.find(p => p.id === button.dataset.id);
-console.log("Receipt path:", payment?.receipt_path);
     if (!payment) return;
 
     const newAmount = prompt("اكتب المبلغ الجديد:", payment.amount);
