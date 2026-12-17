@@ -1,20 +1,22 @@
 
-
-/* ========================================
-   PHOSPHATE ACCOUNT - PREMIUM DESIGN
-======================================== */
+/* =========================================
+   PHOSPHATE ACCOUNT - PREMIUM VERSION
+   Design only - No database changes
+========================================= */
 
 :root {
-  --green-dark: #064b32;
-  --green-main: #08734b;
-  --green-light: #e9f5ec;
+  --green-dark: #064b35;
+  --green-main: #087653;
+  --green-hover: #07583d;
+  --green-light: #eaf5ed;
   --gold: #e8c45e;
-  --cream: #faf8ef;
-  --text: #243b32;
-  --muted: #718078;
-  --red: #c63d3d;
+  --cream: #f6f7f1;
+  --text: #263b32;
+  --muted: #77847d;
+  --red: #bd3939;
   --white: #ffffff;
-  --shadow: 0 12px 35px rgba(13, 65, 45, .09);
+  --border: #e2eae4;
+  --shadow: 0 8px 25px rgba(10, 65, 43, .07);
 }
 
 * {
@@ -30,129 +32,108 @@ body {
   font-family: Tahoma, Arial, sans-serif;
   direction: rtl;
   color: var(--text);
-  background:
-    radial-gradient(circle at top right, #e7f2e9, transparent 35%),
-    var(--cream);
-  line-height: 1.8;
+  background: var(--cream);
+  line-height: 1.7;
 }
 
-/* Header */
+/* =========================================
+   HEADER
+========================================= */
 
 .site-header {
   position: relative;
   overflow: hidden;
   text-align: center;
   color: white;
-  padding: 42px 18px 48px;
-  background: linear-gradient(135deg, #063e2b, #087653, #07523b);
-  border-bottom: 5px solid var(--gold);
-}
-
-.site-header::before,
-.site-header::after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 1px solid rgba(255,255,255,.10);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.site-header::before {
-  top: -150px;
-  right: -65px;
-}
-
-.site-header::after {
-  bottom: -180px;
-  left: -70px;
+  padding: 27px 15px 30px;
+  background: linear-gradient(135deg, #06412e, #087653);
+  border-bottom: 4px solid var(--gold);
 }
 
 .site-header h1 {
-  position: relative;
-  margin: 0 0 14px;
-  font-size: clamp(25px, 4vw, 36px);
+  margin: 0 0 12px;
+  font-size: clamp(23px, 4vw, 32px);
   font-weight: 800;
 }
 
 .site-header p {
-  position: relative;
-  margin: 5px 0;
-  color: #e5f2e9;
-  font-size: 16px;
+  margin: 4px 0;
+  color: #e2f0e7;
+  font-size: 15px;
 }
 
 .site-header h2 {
-  position: relative;
   display: inline-block;
-  margin: 18px 0;
-  padding: 7px 20px;
-  color: #ffe18a;
-  font-size: clamp(22px, 4vw, 30px);
+  margin: 13px 0;
+  color: #ffe28c;
+  font-size: clamp(21px, 4vw, 28px);
   font-weight: 800;
-  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  text-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 
-/* Main layout */
+/* =========================================
+   MAIN
+========================================= */
 
 main {
-  width: min(960px, 93%);
-  margin: 32px auto;
+  width: min(920px, 94%);
+  margin: 25px auto;
 }
 
-/* Cards */
-
 main section {
-  padding: 27px;
-  margin-bottom: 25px;
+  padding: 23px;
+  margin-bottom: 20px;
   border: 1px solid rgba(15, 91, 59, .07);
-  border-radius: 22px;
+  border-radius: 19px;
   background: var(--white);
   box-shadow: var(--shadow);
 }
 
-h2, h3 {
+h2,
+h3 {
   color: var(--green-dark);
   margin-top: 0;
 }
 
 h2 {
-  font-size: 28px;
+  font-size: 26px;
 }
 
 h3 {
-  font-size: 23px;
-  margin-bottom: 18px;
+  font-size: 21px;
+  margin-bottom: 15px;
 }
 
-/* Login */
+/* =========================================
+   LOGIN
+========================================= */
 
 #loginSection {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 32px;
+  max-width: 620px;
+  margin: 25px auto;
+  padding: 28px;
 }
 
 #loginSection h2 {
-  font-size: 30px;
-  margin-bottom: 22px;
+  font-size: 27px;
+  margin-bottom: 20px;
 }
 
 label {
   display: block;
-  margin: 17px 0 8px;
+  margin: 15px 0 7px;
   color: #244d3b;
   font-weight: 700;
+  font-size: 15px;
 }
 
 input {
   display: block;
   width: 100%;
-  min-height: 54px;
-  padding: 13px 16px;
+  min-height: 48px;
+  padding: 11px 14px;
   border: 1px solid #d8e3dc;
-  border-radius: 13px;
+  border-radius: 11px;
   background: #fcfdfc;
   color: var(--text);
   font-family: inherit;
@@ -163,38 +144,41 @@ input {
 input:focus {
   outline: none;
   border-color: var(--green-main);
-  box-shadow: 0 0 0 4px rgba(8,115,75,.10);
+  box-shadow: 0 0 0 3px rgba(8,115,75,.10);
 }
 
 input[type="file"] {
-  padding: 10px;
+  padding: 9px;
 }
 
-/* Buttons */
+/* =========================================
+   BUTTONS
+========================================= */
 
 button {
-  min-height: 52px;
-  padding: 13px 22px;
-  margin-top: 17px;
+  width: auto;
+  min-height: 42px;
+  padding: 9px 17px;
+  margin-top: 12px;
   border: none;
-  border-radius: 13px;
+  border-radius: 10px;
   background: linear-gradient(135deg, #0b8054, #07573c);
   color: white;
   font-family: inherit;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  transition: .2s ease;
 }
 
 button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 7px 16px rgba(6,75,50,.16);
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 13px rgba(6,75,50,.13);
 }
 
 button:active {
-  transform: translateY(0);
+  transform: scale(.98);
 }
 
 button:disabled {
@@ -203,108 +187,131 @@ button:disabled {
   transform: none;
 }
 
-/* Login and payment form buttons */
+/* Login button */
 
-#loginForm button,
-#paymentForm button,
-#togglePaymentFormButton,
-#printButton {
+#loginForm button {
   width: 100%;
+  min-height: 48px;
+  margin-top: 22px;
+  font-size: 16px;
 }
 
-/* Dashboard */
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
 
 .dashboard-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .dashboard-header h2 {
   margin: 0;
+  font-size: 26px;
 }
 
 .dashboard-header button {
+  width: auto;
+  min-height: 40px;
   margin: 0;
-  background: linear-gradient(135deg, #d34b4b, #a92e36);
+  padding: 8px 17px;
+  background: linear-gradient(135deg, #cf4949, #a82e35);
+  font-size: 14px;
 }
 
-/* Total card */
+/* =========================================
+   TOTAL CARD
+========================================= */
 
 .total-card {
-  position: relative;
-  overflow: hidden;
-  padding: 25px;
-  margin-bottom: 24px;
+  padding: 23px 15px;
+  margin-bottom: 22px;
   text-align: center;
-  border: 1px solid #b6dfc3;
-  border-radius: 19px;
-  background: linear-gradient(120deg, #e5f4e9, #f5fbf4);
+  border: 1px solid #c6e3cf;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #e5f4e9, #f5fbf5);
 }
 
 .total-card p {
   margin: 0 0 8px;
-  color: #436c54;
-  font-size: 18px;
+  color: #52745d;
+  font-size: 17px;
   font-weight: 700;
 }
 
 .total-card strong {
   display: block;
   color: var(--green-dark);
-  font-size: clamp(27px, 5vw, 38px);
+  font-size: clamp(25px, 5vw, 35px);
   font-weight: 900;
+  overflow-wrap: anywhere;
 }
 
-/* Add payment */
+/* =========================================
+   ADD PAYMENT
+========================================= */
 
 #togglePaymentFormButton {
-  min-height: 62px;
-  margin: 0 0 22px;
-  font-size: 20px;
-  border-radius: 15px;
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin: 0 0 18px;
+  border-radius: 12px;
+  font-size: 17px;
 }
 
 #paymentFormContainer {
-  padding: 24px;
-  margin: 15px 0 25px;
+  padding: 21px;
+  margin: 12px 0 22px;
   border: 1px solid #d6e8dc;
-  border-radius: 17px;
+  border-radius: 15px;
   background: #f8fcf8;
 }
 
 #paymentFormContainer h3 {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
-/* Payment history */
+#paymentForm button {
+  width: 100%;
+  min-height: 46px;
+}
+
+/* =========================================
+   PAYMENT HISTORY
+========================================= */
 
 #printButton {
-  margin: 0 0 18px;
-  min-height: 58px;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 17px;
+  font-size: 15px;
 }
 
 #paymentsList {
   display: grid;
-  gap: 16px;
+  gap: 14px;
   overflow: visible;
 }
 
 .payment-item {
-  padding: 21px;
+  padding: 18px;
   margin: 0;
-  border: 1px solid #dce9df;
-  border-radius: 17px;
-  background: linear-gradient(135deg, #ffffff, #f5faf6);
-  box-shadow: 0 5px 17px rgba(20,70,45,.05);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #fbfdfb;
+  box-shadow: 0 4px 13px rgba(20,70,45,.04);
 }
 
 .payment-item p {
   margin: 7px 0;
   overflow-wrap: anywhere;
+  font-size: 15px;
 }
 
 .payment-item strong {
@@ -320,112 +327,171 @@ button:disabled {
   text-underline-offset: 4px;
 }
 
-/* Edit and delete */
+/* Edit and delete buttons */
 
 .payment-item .edit-payment-btn,
 .payment-item .delete-payment-btn {
+  display: block;
   width: 100%;
-  margin-top: 12px;
+  min-height: 40px;
+  margin-top: 10px;
+  font-size: 14px;
 }
 
 .payment-item .delete-payment-btn {
-  background: linear-gradient(135deg, #dc4b43, #ad2929);
+  background: linear-gradient(135deg, #d64b45, #ad2929);
 }
 
-/* Messages */
+/* =========================================
+   MESSAGES
+========================================= */
 
 #loginMessage,
 #paymentMessage {
-  margin-top: 13px;
+  margin-top: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--red);
 }
 
-/* Footer */
+/* =========================================
+   FOOTER
+========================================= */
 
 .site-footer {
-  margin-top: 45px;
-  padding: 28px 15px;
+  margin-top: 35px;
+  padding: 23px 12px;
   text-align: center;
   border-top: 1px solid #dce6de;
-  background: #f1f5ef;
+  background: #f0f4ef;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .site-footer p {
-  margin: 6px 0;
+  margin: 5px 0;
 }
 
 .site-footer p:last-child {
   color: var(--green-dark);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
 }
 
-/* Hidden elements */
+/* =========================================
+   HIDDEN
+========================================= */
 
 [hidden] {
   display: none !important;
 }
 
-/* Mobile */
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
 
 @media (max-width: 600px) {
+
   .site-header {
-    padding: 30px 14px 35px;
+    padding: 24px 12px 27px;
+  }
+
+  .site-header h1 {
+    font-size: 24px;
   }
 
   .site-header p {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .site-header h2 {
+    font-size: 22px;
+    margin: 12px 0;
   }
 
   main {
     width: 94%;
-    margin: 19px auto;
+    margin: 17px auto;
   }
 
   main section {
-    padding: 19px;
-    border-radius: 18px;
+    padding: 17px;
+    border-radius: 16px;
   }
 
   #loginSection {
-    padding: 23px 19px;
+    padding: 22px 17px;
   }
 
   #loginSection h2 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .dashboard-header {
-    align-items: stretch;
+    align-items: center;
   }
 
   .dashboard-header h2 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .dashboard-header button {
-    width: 100%;
+    width: auto;
+    min-height: 39px;
+    padding: 7px 14px;
   }
 
   .total-card {
-    padding: 22px 12px;
+    padding: 20px 10px;
   }
 
-  .payment-item {
+  .total-card p {
+    font-size: 15px;
+  }
+
+  .total-card strong {
+    font-size: 27px;
+  }
+
+  #togglePaymentFormButton {
+    min-height: 47px;
+    font-size: 16px;
+  }
+
+  #paymentFormContainer {
     padding: 17px;
   }
 
+  .payment-item {
+    padding: 15px;
+  }
+
+  .payment-item p {
+    font-size: 14px;
+  }
+
+  .payment-item button {
+    min-height: 39px;
+    font-size: 14px;
+  }
+
+  #printButton {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
   button {
-    width: 100%;
+    padding: 8px 13px;
+    font-size: 14px;
   }
 }
 
-/* Print */
+/* =========================================
+   PRINT / PDF
+========================================= */
 
 @media print {
+
   body {
     background: white;
     color: black;
