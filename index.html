@@ -5,92 +5,591 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b35">
+
   <title>حساب مشروع الفوسفات</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+  <!-- =========================
+       رأس الموقع
+  ========================== -->
   <header class="site-header">
-  <h1>حساب مشروع الفوسفات</h1>
+    <h1>حساب مشروع الفوسفات</h1>
 
-  <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-  <p>اللهم صلِّ وسلم وبارك على سيدنا محمد ﷺ</p>
+    <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p>اللهم صلِّ وسلم وبارك على سيدنا محمد ﷺ</p>
 
-  <h2>أهلاً بيك أستاذ علاء 🌹</h2>
+    <h2>أهلاً بيك أستاذ علاء 🌹</h2>
+    <p>متابعة وتسجيل المدفوعات</p>
+  </header>
 
-  <p>متابعة وتسجيل المدفوعات</p>
-</header>
 
+  <!-- =========================
+       تسجيل الدخول
+  ========================== -->
   <main>
-    <section id="loginSection">
+
+    <section id="loginSection" class="login-section">
+
       <h2>تسجيل الدخول</h2>
+
       <form id="loginForm">
-        <label for="email">البريد الإلكتروني</label>
-        <input type="email" id="email" required>
 
-        <label for="password">كلمة المرور</label>
-        <input type="password" id="password" required>
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="أدخل البريد الإلكتروني"
+            required
+            autocomplete="username"
+          >
+        </div>
 
-        <button type="submit">دخول</button>
-        <p id="loginMessage"></p>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="أدخل كلمة المرور"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="primary-btn">
+          تسجيل الدخول
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+
       </form>
+
     </section>
 
+
+    <!-- =========================
+         لوحة التحكم
+    ========================== -->
     <section id="dashboard" hidden>
+
       <div class="dashboard-header">
-        <h2>لوحة التحكم</h2>
-        <button id="logoutButton" type="button">تسجيل الخروج</button>
+        <div>
+          <h2>لوحة التحكم</h2>
+          <p>اختر القسم الذي تريد الدخول إليه</p>
+        </div>
+
+        <button id="logoutButton" class="logout-btn" type="button">
+          تسجيل الخروج
+        </button>
       </div>
 
-      <div class="total-card">
-        <p>إجمالي المدفوعات</p>
-        <strong id="totalAmount">0.00 جنيه</strong>
-      </div>
 
-      <section>
-  <button id="togglePaymentFormButton" type="button">
-    + إضافة دفعة جديدة
-  </button>
+      <!-- =========================
+           القائمة الرئيسية
+      ========================== -->
+      <section id="mainMenu" class="main-menu">
 
-  <div id="paymentFormContainer" hidden>
-    <h3>إضافة دفعة جديدة</h3>
+        <div class="menu-grid">
 
-    <form id="paymentForm">
-      <label for="amount">المبلغ بالجنيه</label>
-      <input type="number" id="amount" min="0.01" step="0.01" required>
+          <button
+            type="button"
+            class="menu-card"
+            data-section="equipmentSection"
+          >
+            <span class="menu-icon">⚙️</span>
+            <strong>المعدات</strong>
+            <small>تسجيل ومتابعة المعدات</small>
+          </button>
 
-      <label for="paymentDate">تاريخ الدفع</label>
-      <input type="date" id="paymentDate" required>
 
-      <label for="description">وصف الدفعة</label>
-      <input type="text" id="description" maxlength="250"
-             placeholder="مثال: شراء معدات">
+          <button
+            type="button"
+            class="menu-card"
+            data-section="vehiclesSection"
+          >
+            <span class="menu-icon">🚜</span>
+            <strong>السيارات</strong>
+            <small>تسجيل ومتابعة السيارات</small>
+          </button>
 
-      <label for="receipt">صورة الإيصال</label>
-      <input type="file" id="receipt" accept="image/*,.pdf">
 
-      <button type="submit">حفظ الدفعة</button>
-      <p id="paymentMessage"></p>
-    </form>
-  </div>
-</section>
+          <button
+            type="button"
+            class="menu-card"
+            data-section="partnersSection"
+          >
+            <span class="menu-icon">🤝</span>
+            <strong>الشريك</strong>
+            <small>متابعة حساب الشريك</small>
+          </button>
 
-<section>
-  <h3>سجل المدفوعات</h3>
-  <button id="printButton" type="button">طباعة كشف الحساب / PDF</button>
-  <div id="paymentsList"></div>
-</section>
-</section>
-</main>
 
-<footer class="site-footer">
-  <p>حساب مشروع الفوسفات</p>
-  <p>جميع الحقوق محفوظة © 2026</p>
-  <p>تنفيذ وتصميم المهندس محمد علاء</p>
-</footer>
+          <button
+            type="button"
+            class="menu-card"
+            data-section="paymentsSection"
+          >
+            <span class="menu-icon">💰</span>
+            <strong>المدفوعات</strong>
+            <small>متابعة الدفعات والإيصالات</small>
+          </button>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           قسم المعدات
+      ========================== -->
+      <section id="equipmentSection" class="app-section" hidden>
+
+        <div class="section-topbar">
+          <div>
+            <h2>المعدات</h2>
+            <p>إضافة ومتابعة معدات المشروع</p>
+          </div>
+
+          <button
+            type="button"
+            class="back-button backToMenuButton"
+          >
+            ← القائمة الرئيسية
+          </button>
+        </div>
+
+
+        <div class="form-card">
+
+          <h3>إضافة معدة جديدة</h3>
+
+          <form id="equipmentForm">
+
+            <div class="form-group">
+              <label for="equipmentName">اسم المعدة</label>
+              <input
+                type="text"
+                id="equipmentName"
+                placeholder="اكتب اسم المعدة"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="equipmentPrice">السعر</label>
+              <input
+                type="number"
+                id="equipmentPrice"
+                min="0"
+                step="0.01"
+                placeholder="أدخل السعر"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="equipmentDescription">الوصف</label>
+              <textarea
+                id="equipmentDescription"
+                placeholder="تفاصيل إضافية عن المعدة"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">
+              إضافة المعدة
+            </button>
+
+            <p id="equipmentMessage" class="message"></p>
+
+          </form>
+
+        </div>
+
+
+        <div class="records-card">
+          <h3>المعدات المسجلة</h3>
+          <div id="equipmentList"></div>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           قسم السيارات
+      ========================== -->
+      <section id="vehiclesSection" class="app-section" hidden>
+
+        <div class="section-topbar">
+          <div>
+            <h2>السيارات</h2>
+            <p>إضافة ومتابعة سيارات المشروع</p>
+          </div>
+
+          <button
+            type="button"
+            class="back-button backToMenuButton"
+          >
+            ← القائمة الرئيسية
+          </button>
+        </div>
+
+
+        <div class="form-card">
+
+          <h3>إضافة سيارة جديدة</h3>
+
+          <form id="vehicleForm">
+
+            <div class="form-group">
+              <label for="vehicleName">اسم السيارة</label>
+              <input
+                type="text"
+                id="vehicleName"
+                placeholder="اكتب اسم السيارة"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="vehiclePrice">السعر</label>
+              <input
+                type="number"
+                id="vehiclePrice"
+                min="0"
+                step="0.01"
+                placeholder="أدخل السعر"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="vehicleDescription">الوصف</label>
+              <textarea
+                id="vehicleDescription"
+                placeholder="تفاصيل إضافية عن السيارة"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">
+              إضافة السيارة
+            </button>
+
+            <p id="vehicleMessage" class="message"></p>
+
+          </form>
+
+        </div>
+
+
+        <div class="records-card">
+          <h3>السيارات المسجلة</h3>
+          <div id="vehiclesList"></div>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           قسم الشريك
+      ========================== -->
+      <section id="partnersSection" class="app-section" hidden>
+
+        <div class="section-topbar">
+          <div>
+            <h2>حساب الشريك</h2>
+            <p>متابعة مدفوعات الشريك وإجمالي حسابه</p>
+          </div>
+
+          <button
+            type="button"
+            class="back-button backToMenuButton"
+          >
+            ← القائمة الرئيسية
+          </button>
+        </div>
+
+
+        <!-- تسجيل اسم الشريك أول مرة -->
+        <div id="partnerSetupCard" class="form-card" hidden>
+
+          <h3>بيانات الشريك</h3>
+
+          <p>أدخل اسم الشريك لبدء تسجيل مدفوعاته.</p>
+
+          <form id="partnerSetupForm">
+
+            <div class="form-group">
+              <label for="partnerName">اسم الشريك</label>
+              <input
+                type="text"
+                id="partnerName"
+                placeholder="اكتب اسم الشريك"
+                required
+              >
+            </div>
+
+            <button type="submit" class="primary-btn">
+              حفظ بيانات الشريك
+            </button>
+
+            <p id="partnerSetupMessage" class="message"></p>
+
+          </form>
+
+        </div>
+
+
+        <!-- بيانات الشريك بعد التسجيل -->
+        <div id="partnerContent" hidden>
+
+          <div class="partner-summary">
+
+            <span>اسم الشريك</span>
+            <h3 id="partnerDisplayName">---</h3>
+
+            <div class="partner-total-box">
+              <span>إجمالي مدفوعات الشريك</span>
+              <strong id="partnerTotal">0 جنيه</strong>
+            </div>
+
+          </div>
+
+
+          <!-- إضافة دفعة للشريك -->
+          <div class="form-card">
+
+            <h3>إضافة دفعة للشريك</h3>
+
+            <form id="partnerPaymentForm">
+
+              <div class="form-group">
+                <label for="partnerAmount">المبلغ</label>
+                <input
+                  type="number"
+                  id="partnerAmount"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="أدخل المبلغ"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="partnerPaymentDate">تاريخ الدفعة</label>
+                <input
+                  type="date"
+                  id="partnerPaymentDate"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="partnerDescription">البيان</label>
+                <textarea
+                  id="partnerDescription"
+                  placeholder="اكتب تفاصيل الدفعة"
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="partnerReceipt">إرفاق إيصال</label>
+                <input
+                  type="file"
+                  id="partnerReceipt"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                >
+                <small>الصور أو ملفات PDF، بحد أقصى 5 ميجابايت.</small>
+              </div>
+
+              <button type="submit" class="primary-btn">
+                إضافة دفعة الشريك
+              </button>
+
+              <p id="partnerPaymentMessage" class="message"></p>
+
+            </form>
+
+          </div>
+
+
+          <!-- سجل دفعات الشريك -->
+          <div class="records-card">
+
+            <div class="section-heading-row">
+              <h3>سجل مدفوعات الشريك</h3>
+
+              <button
+                type="button"
+                id="printPartnerButton"
+                class="secondary-btn"
+              >
+                طباعة الكشف
+              </button>
+            </div>
+
+            <div id="partnerPaymentsList"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           قسم المدفوعات القديمة
+      ========================== -->
+      <section id="paymentsSection" class="app-section" hidden>
+
+        <div class="section-topbar">
+          <div>
+            <h2>المدفوعات</h2>
+            <p>متابعة وتسجيل المدفوعات الحالية</p>
+          </div>
+
+          <button
+            type="button"
+            class="back-button backToMenuButton"
+          >
+            ← القائمة الرئيسية
+          </button>
+        </div>
+
+
+        <!-- إجمالي المدفوعات القديمة -->
+        <div class="total-card">
+
+          <span>إجمالي المدفوعات</span>
+
+          <strong id="totalAmount">
+            0 جنيه
+          </strong>
+
+        </div>
+
+
+        <!-- زر إظهار نموذج الدفعة -->
+        <button
+          id="togglePaymentFormButton"
+          type="button"
+          class="primary-btn"
+        >
+          + إضافة دفعة جديدة
+        </button>
+
+
+        <!-- نموذج إضافة دفعة -->
+        <div
+          id="paymentFormContainer"
+          class="form-card"
+          hidden
+        >
+
+          <h3>تسجيل دفعة جديدة</h3>
+
+          <form id="paymentForm">
+
+            <div class="form-group">
+              <label for="amount">المبلغ</label>
+              <input
+                type="number"
+                id="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="أدخل المبلغ"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="paymentDate">تاريخ الدفعة</label>
+              <input
+                type="date"
+                id="paymentDate"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="description">البيان</label>
+              <textarea
+                id="description"
+                placeholder="اكتب تفاصيل الدفعة"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="receipt">إرفاق الإيصال</label>
+              <input
+                type="file"
+                id="receipt"
+                accept="image/jpeg,image/png,image/webp,application/pdf"
+              >
+              <small>الصور أو ملفات PDF، بحد أقصى 5 ميجابايت.</small>
+            </div>
+
+            <button type="submit" class="primary-btn">
+              حفظ الدفعة
+            </button>
+
+            <p id="paymentMessage" class="message"></p>
+
+          </form>
+
+        </div>
+
+
+        <!-- سجل المدفوعات -->
+        <div class="records-card">
+
+          <div class="section-heading-row">
+            <h3>سجل المدفوعات</h3>
+
+            <button
+              id="printButton"
+              type="button"
+              class="secondary-btn"
+            >
+              طباعة الكشف
+            </button>
+          </div>
+
+          <div id="paymentsList"></div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       تذييل الموقع
+  ========================== -->
+  <footer class="site-footer">
+
+    <p>حساب مشروع الفوسفات</p>
+    <p>جميع الحقوق محفوظة © 2026</p>
+    <p>تنفيذ وتصميم المهندس محمد علاء</p>
+
+  </footer>
+
+
+  <!-- =========================
+       المكتبات والملف البرمجي
+  ========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
 
 </body>
 </html>
