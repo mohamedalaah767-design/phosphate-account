@@ -762,7 +762,44 @@ async function loadPartnerPayments() {
     0
   );
 
-  $("partnerTotal").textContent = formatAmount(total);
+ actualPartnerTotalText = formatAmount(total);
+
+const partnerTotal = $("partnerTotal");
+
+if (!window.partnerTotalHidden) {
+  window.partnerTotalHidden = true;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.textContent = "إظهار الرصيد";
+
+  toggle.style.cssText = `
+    margin: 8px;
+    padding: 8px 16px;
+    border: 1px solid #c5a45b;
+    border-radius: 8px;
+    background: #123b35;
+    color: white;
+    cursor: pointer;
+  `;
+
+  partnerTotal.insertAdjacentElement("afterend", toggle);
+
+  toggle.addEventListener("click", () => {
+    window.partnerTotalHidden = !window.partnerTotalHidden;
+    toggle.textContent = window.partnerTotalHidden
+      ? "إظهار الرصيد"
+      : "إخفاء الرصيد";
+
+    partnerTotal.textContent = window.partnerTotalHidden
+      ? "••••••••"
+      : actualPartnerTotalText;
+  });
+}
+
+partnerTotal.textContent = window.partnerTotalHidden
+  ? "••••••••"
+  : actualPartnerTotalText;
 
   if (!payments.length) {
     partnerPaymentsList.innerHTML = "<p>لا توجد دفعات مسجلة للشريك حتى الآن.</p>";
