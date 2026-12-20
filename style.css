@@ -1,8 +1,7 @@
 
-/* =========================================
-   PHOSPHATE ACCOUNT - PREMIUM VERSION
-   Design only - No database changes
-========================================= */
+/* =====================================
+   الألوان الأساسية وهوية الشركة
+===================================== */
 
 :root {
   --green-dark: #064b35;
@@ -19,476 +18,690 @@
   --shadow: 0 8px 25px rgba(10, 65, 43, .07);
 }
 
+/* =====================================
+   إعدادات عامة
+===================================== */
+
 * {
   box-sizing: border-box;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  direction: rtl;
-  color: var(--text);
-  background: var(--cream);
-  line-height: 1.7;
-}
-
-/* =========================================
-   HEADER
-========================================= */
-
-.site-header {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  color: white;
-  padding: 27px 15px 30px;
-  background: linear-gradient(135deg, #06412e, #087653);
-  border-bottom: 4px solid var(--gold);
-}
-
-.site-header h1 {
-  margin: 0 0 12px;
-  font-size: clamp(23px, 4vw, 32px);
-  font-weight: 800;
-}
-
-.site-header p {
-  margin: 4px 0;
-  color: #e2f0e7;
-  font-size: 15px;
-}
-
-.site-header h2 {
-  display: inline-block;
-  margin: 13px 0;
-  color: #ffe28c;
-  font-size: clamp(21px, 4vw, 28px);
-  font-weight: 800;
-  text-shadow: 0 2px 8px rgba(0,0,0,.2);
-}
-
-/* =========================================
-   MAIN
-========================================= */
-
-main {
-  width: min(920px, 94%);
-  margin: 25px auto;
-}
-
-main section {
-  padding: 23px;
-  margin-bottom: 20px;
-  border: 1px solid rgba(15, 91, 59, .07);
-  border-radius: 19px;
-  background: var(--white);
-  box-shadow: var(--shadow);
-}
-
-h2,
-h3 {
-  color: var(--green-dark);
-  margin-top: 0;
-}
-
-h2 {
-  font-size: 26px;
-}
-
-h3 {
-  font-size: 21px;
-  margin-bottom: 15px;
-}
-
-/* =========================================
-   LOGIN
-========================================= */
-
-#loginSection {
-  max-width: 620px;
-  margin: 25px auto;
-  padding: 28px;
-}
-
-#loginSection h2 {
-  font-size: 27px;
-  margin-bottom: 20px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  color: #244d3b;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-input {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: 11px 14px;
-  border: 1px solid #d8e3dc;
-  border-radius: 11px;
-  background: #fcfdfc;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 16px;
-  transition: .2s ease;
-}
-
-input:focus {
-  outline: none;
-  border-color: var(--green-main);
-  box-shadow: 0 0 0 3px rgba(8,115,75,.10);
-}
-
-input[type="file"] {
-  padding: 9px;
-}
-
-/* =========================================
-   BUTTONS
-========================================= */
-
-button {
-  width: auto;
-  min-height: 42px;
-  padding: 9px 17px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #0b8054, #07573c);
-  color: white;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-button:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow: 0 5px 13px rgba(6,75,50,.13);
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Login button */
-
-#loginForm button {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 22px;
-  font-size: 16px;
-}
-
-/* =========================================
-   DASHBOARD HEADER
-========================================= */
-
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.dashboard-header h2 {
-  margin: 0;
-  font-size: 26px;
-}
-
-.dashboard-header button {
-  width: auto;
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 17px;
-  background: linear-gradient(135deg, #cf4949, #a82e35);
-  font-size: 14px;
-}
-
-/* =========================================
-   TOTAL CARD
-========================================= */
-
-.total-card {
-  padding: 23px 15px;
-  margin-bottom: 22px;
-  text-align: center;
-  border: 1px solid #c6e3cf;
-  border-radius: 17px;
-  background: linear-gradient(135deg, #e5f4e9, #f5fbf5);
-}
-
-.total-card p {
-  margin: 0 0 8px;
-  color: #52745d;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.total-card strong {
-  display: block;
-  color: var(--green-dark);
-  font-size: clamp(25px, 5vw, 35px);
-  font-weight: 900;
-  overflow-wrap: anywhere;
-}
-
-/* =========================================
-   ADD PAYMENT
-========================================= */
-
-#togglePaymentFormButton {
-  display: block;
-  width: 100%;
-  min-height: 49px;
-  margin: 0 0 18px;
-  border-radius: 12px;
-  font-size: 17px;
-}
-
-#paymentFormContainer {
-  padding: 21px;
-  margin: 12px 0 22px;
-  border: 1px solid #d6e8dc;
-  border-radius: 15px;
-  background: #f8fcf8;
-}
-
-#paymentFormContainer h3 {
-  margin-bottom: 14px;
-}
-
-#paymentForm button {
-  width: 100%;
-  min-height: 46px;
-}
-
-/* =========================================
-   PAYMENT HISTORY
-========================================= */
-
-#printButton {
-  display: block;
-  width: 100%;
-  min-height: 46px;
-  margin: 0 0 17px;
-  font-size: 15px;
-}
-
-#paymentsList {
-  display: grid;
-  gap: 14px;
-  overflow: visible;
-}
-
-.payment-item {
-  padding: 18px;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: #fbfdfb;
-  box-shadow: 0 4px 13px rgba(20,70,45,.04);
-}
-
-.payment-item p {
-  margin: 7px 0;
-  overflow-wrap: anywhere;
-  font-size: 15px;
-}
-
-.payment-item strong {
-  color: var(--green-dark);
-}
-
-.payment-item a {
-  display: inline-block;
-  margin-top: 5px;
-  color: var(--green-main);
-  font-weight: 800;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* Edit and delete buttons */
-
-.payment-item .edit-payment-btn,
-.payment-item .delete-payment-btn {
-  display: block;
-  width: 100%;
-  min-height: 40px;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.payment-item .delete-payment-btn {
-  background: linear-gradient(135deg, #d64b45, #ad2929);
-}
-
-/* =========================================
-   MESSAGES
-========================================= */
-
-#loginMessage,
-#paymentMessage {
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--red);
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-.site-footer {
-  margin-top: 35px;
-  padding: 23px 12px;
-  text-align: center;
-  border-top: 1px solid #dce6de;
-  background: #f0f4ef;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.site-footer p {
-  margin: 5px 0;
-}
-
-.site-footer p:last-child {
-  color: var(--green-dark);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-/* =========================================
-   HIDDEN
-========================================= */
 
 [hidden] {
   display: none !important;
 }
 
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+  direction: rtl;
+  line-height: 1.7;
+}
 
-@media (max-width: 600px) {
+button,
+input,
+textarea {
+  font-family: inherit;
+}
 
-  .site-header {
-    padding: 24px 12px 27px;
+button {
+  cursor: pointer;
+}
+
+main {
+  width: 100%;
+  max-width: 920px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+/* =====================================
+   رأس الموقع
+===================================== */
+
+.site-header {
+  background: linear-gradient(
+    135deg,
+    var(--green-dark),
+    var(--green-main)
+  );
+  color: var(--white);
+  text-align: center;
+  padding: 25px 15px 22px;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.site-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.site-header p {
+  margin: 3px 0;
+  font-size: 13px;
+  opacity: .95;
+}
+
+.site-header h2 {
+  margin: 13px 0 0;
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.site-header h2 + p {
+  margin-top: 2px;
+}
+
+/* =====================================
+   الصناديق العامة
+===================================== */
+
+.login-section,
+#dashboard,
+.form-card,
+.records-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.login-section {
+  max-width: 440px;
+  margin: 35px auto;
+}
+
+.login-section h2 {
+  color: var(--green-dark);
+  text-align: center;
+  margin: 0 0 20px;
+  font-size: 21px;
+}
+
+#dashboard {
+  padding: 22px;
+}
+
+/* =====================================
+   عناوين لوحة التحكم
+===================================== */
+
+.dashboard-header,
+.section-topbar,
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-header {
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h2,
+.section-topbar h2 {
+  color: var(--green-dark);
+  font-size: 21px;
+  margin: 0;
+}
+
+.dashboard-header p,
+.section-topbar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+.section-topbar {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* =====================================
+   القائمة الرئيسية - البطاقات الأربع
+===================================== */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.menu-card {
+  min-height: 150px;
+  padding: 20px 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--green-dark);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: .2s ease;
+  box-shadow: 0 4px 13px rgba(10, 65, 43, .04);
+}
+
+.menu-card:hover {
+  border-color: var(--gold);
+  background: var(--green-light);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.menu-icon {
+  font-size: 31px;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+
+.menu-card strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.menu-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =====================================
+   الأقسام الداخلية
+===================================== */
+
+.app-section {
+  animation: sectionFade .25s ease;
+}
+
+@keyframes sectionFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
   }
 
-  .site-header h1 {
-    font-size: 24px;
-  }
-
-  .site-header p {
-    font-size: 13px;
-  }
-
-  .site-header h2 {
-    font-size: 22px;
-    margin: 12px 0;
-  }
-
-  main {
-    width: 94%;
-    margin: 17px auto;
-  }
-
-  main section {
-    padding: 17px;
-    border-radius: 16px;
-  }
-
-  #loginSection {
-    padding: 22px 17px;
-  }
-
-  #loginSection h2 {
-    font-size: 24px;
-  }
-
-  .dashboard-header {
-    align-items: center;
-  }
-
-  .dashboard-header h2 {
-    font-size: 24px;
-  }
-
-  .dashboard-header button {
-    width: auto;
-    min-height: 39px;
-    padding: 7px 14px;
-  }
-
-  .total-card {
-    padding: 20px 10px;
-  }
-
-  .total-card p {
-    font-size: 15px;
-  }
-
-  .total-card strong {
-    font-size: 27px;
-  }
-
-  #togglePaymentFormButton {
-    min-height: 47px;
-    font-size: 16px;
-  }
-
-  #paymentFormContainer {
-    padding: 17px;
-  }
-
-  .payment-item {
-    padding: 15px;
-  }
-
-  .payment-item p {
-    font-size: 14px;
-  }
-
-  .payment-item button {
-    min-height: 39px;
-    font-size: 14px;
-  }
-
-  #printButton {
-    min-height: 44px;
-    font-size: 14px;
-  }
-
-  button {
-    padding: 8px 13px;
-    font-size: 14px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* =========================================
-   PRINT / PDF
-========================================= */
+/* =====================================
+   النماذج والحقول
+===================================== */
+
+.form-card {
+  margin: 18px 0;
+  padding: 20px;
+}
+
+.form-card h3,
+.records-card h3 {
+  color: var(--green-dark);
+  font-size: 17px;
+  margin: 0 0 17px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fcfdfb;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--green-main);
+  box-shadow: 0 0 0 3px rgba(8, 118, 83, .09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a0aaa4;
+}
+
+.form-group small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* =====================================
+   الأزرار
+===================================== */
+
+.primary-btn,
+.secondary-btn,
+.back-button,
+.logout-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.primary-btn {
+  background: var(--green-main);
+  color: var(--white);
+}
+
+.primary-btn:hover {
+  background: var(--green-hover);
+}
+
+.secondary-btn {
+  background: var(--green-light);
+  color: var(--green-dark);
+  border: 1px solid #d6e9dc;
+}
+
+.secondary-btn:hover {
+  background: #dcefe2;
+}
+
+.back-button {
+  background: #f2f5f2;
+  color: var(--green-dark);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.back-button:hover {
+  background: var(--green-light);
+}
+
+.logout-btn {
+  background: #fff0ef;
+  color: var(--red);
+  border: 1px solid #f2d4d1;
+}
+
+.logout-btn:hover {
+  background: #ffe3e0;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   إجمالي المدفوعات
+===================================== */
+
+.total-card {
+  background: linear-gradient(
+    135deg,
+    var(--green-dark),
+    var(--green-main)
+  );
+  color: var(--white);
+  border-radius: 13px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 18px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.total-card span {
+  display: block;
+  font-size: 14px;
+  opacity: .9;
+}
+
+.total-card strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 26px;
+  color: var(--gold);
+}
+
+/* =====================================
+   سجل البيانات
+===================================== */
+
+.records-card {
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.records-card h3 {
+  margin-bottom: 14px;
+}
+
+.section-heading-row {
+  margin-bottom: 15px;
+}
+
+.section-heading-row h3 {
+  margin: 0;
+}
+
+#paymentsList,
+#equipmentList,
+#vehiclesList,
+#partnerPaymentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =====================================
+   بطاقات السجلات
+===================================== */
+
+.record-item,
+.payment-item {
+  background: #fbfdfb;
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--green-main);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.record-item h4,
+.payment-item h4 {
+  color: var(--green-dark);
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.record-item p,
+.payment-item p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.record-price,
+.payment-amount {
+  color: var(--green-main) !important;
+  font-size: 16px !important;
+  font-weight: 800;
+}
+
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.record-actions button {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edit-record-btn {
+  color: #775b0b;
+  background: #fff6d9;
+}
+
+.delete-record-btn {
+  color: var(--red);
+  background: #fff0ef;
+}
+
+.receipt-link {
+  display: inline-block;
+  color: var(--green-main);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 7px;
+}
+
+.receipt-link:hover {
+  text-decoration: underline;
+}
+
+/* =====================================
+   ملخص الشريك
+===================================== */
+
+.partner-summary {
+  background: linear-gradient(
+    135deg,
+    var(--green-dark),
+    var(--green-main)
+  );
+  color: var(--white);
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.partner-summary > span {
+  font-size: 13px;
+  opacity: .9;
+}
+
+.partner-summary h3 {
+  color: var(--gold);
+  margin: 5px 0 18px;
+  font-size: 21px;
+}
+
+.partner-total-box {
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  padding-top: 12px;
+}
+
+.partner-total-box span {
+  display: block;
+  font-size: 13px;
+}
+
+.partner-total-box strong {
+  display: block;
+  color: var(--gold);
+  font-size: 25px;
+  margin-top: 3px;
+}
+
+/* =====================================
+   الرسائل
+===================================== */
+
+.message {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.message.success {
+  color: var(--green-main);
+}
+
+.message:empty {
+  display: none;
+}
+
+/* =====================================
+   التذييل
+===================================== */
+
+.site-footer {
+  text-align: center;
+  padding: 20px 12px;
+  margin-top: 35px;
+  background: var(--green-dark);
+  color: var(--white);
+  border-top: 3px solid var(--gold);
+}
+
+.site-footer p {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.site-footer p:last-child {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* =====================================
+   الشاشات الصغيرة - الموبايل
+===================================== */
+
+@media (max-width: 600px) {
+
+  main {
+    margin: 16px auto;
+    padding: 0 10px;
+  }
+
+  .site-header {
+    padding: 20px 10px;
+  }
+
+  .site-header h1 {
+    font-size: 21px;
+  }
+
+  .site-header h2 {
+    font-size: 17px;
+  }
+
+  #dashboard,
+  .login-section {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .dashboard-header h2,
+  .section-topbar h2 {
+    font-size: 18px;
+  }
+
+  .dashboard-header p,
+  .section-topbar p {
+    font-size: 11px;
+  }
+
+  .menu-grid {
+    gap: 10px;
+  }
+
+  .menu-card {
+    min-height: 125px;
+    padding: 13px 7px;
+  }
+
+  .menu-icon {
+    font-size: 27px;
+  }
+
+  .menu-card strong {
+    font-size: 15px;
+  }
+
+  .menu-card small {
+    font-size: 10px;
+  }
+
+  .section-topbar {
+    align-items: flex-start;
+  }
+
+  .back-button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .form-card,
+  .records-card {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .primary-btn,
+  .secondary-btn,
+  .logout-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .total-card {
+    padding: 16px;
+  }
+
+  .total-card strong {
+    font-size: 23px;
+  }
+
+  .section-heading-row {
+    align-items: center;
+  }
+
+  .section-heading-row h3 {
+    font-size: 15px;
+  }
+
+  .partner-summary {
+    padding: 16px;
+  }
+
+  .partner-summary h3 {
+    font-size: 19px;
+  }
+
+  .partner-total-box strong {
+    font-size: 22px;
+  }
+
+}
+
+/* =====================================
+   الطباعة
+===================================== */
 
 @media print {
 
@@ -498,33 +711,64 @@ button:disabled {
   }
 
   .site-header,
-  #loginSection,
-  #logoutButton,
-  #paymentFormContainer,
-  #togglePaymentFormButton,
-  #paymentForm,
-  footer,
   .site-footer,
-  #printButton,
-  .payment-item button {
+  .dashboard-header,
+  .main-menu,
+  .section-topbar,
+  .form-card,
+  .primary-btn,
+  .secondary-btn,
+  .back-button,
+  .logout-btn,
+  .record-actions,
+  .login-section {
     display: none !important;
   }
 
   main {
-    width: 100%;
+    max-width: 100%;
     margin: 0;
+    padding: 0;
   }
 
-  main section,
-  .payment-item {
+  #dashboard {
+    border: none;
     box-shadow: none;
-    border: 1px solid #ddd;
+    padding: 0;
+  }
+
+  .app-section[hidden] {
+    display: none !important;
+  }
+
+  .app-section:not([hidden]) {
+    display: block !important;
+  }
+
+  .total-card,
+  .partner-summary {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #999;
+  }
+
+  .total-card strong,
+  .partner-summary h3,
+  .partner-total-box strong {
+    color: black !important;
+  }
+
+  .records-card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .record-item,
+  .payment-item {
     break-inside: avoid;
-  }
-
-  .total-card {
-    background: white;
     border: 1px solid #ccc;
+    margin-bottom: 10px;
   }
-}
 
+}
