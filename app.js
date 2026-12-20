@@ -8,7 +8,7 @@ const SUPABASE_URL = "https://otqhspkhanrdatgzbaqq.supabase.co";
 // مهم: ضع هنا نفس قيمة SUPABASE_KEY الحالية الموجودة في ملفك القديم.
 // استخدم مفتاح sb_publishable فقط، ولا تستخدم service_role.
 
-const SUPABASE_KEY = "ضع هنا نفس مفتاح sb_publishable الحالي";
+const SUPABASE_KEY ="sb_publishable_8IljIhmgRaO3JCMLNpTyvA_e-xzWXzz";
 
 const { createClient } = supabase;
 
