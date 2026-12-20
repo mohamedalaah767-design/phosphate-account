@@ -4,14 +4,9 @@
 // =====================================
 
 const SUPABASE_URL = "https://otqhspkhanrdatgzbaqq.supabase.co";
-
-// مهم: ضع هنا نفس قيمة SUPABASE_KEY الحالية الموجودة في ملفك القديم.
-// استخدم مفتاح sb_publishable فقط، ولا تستخدم service_role.
-
-const SUPABASE_KEY ="sb_publishable_8IljIhmgRaO3JCMLNpTyvA_e-xzWXzz";
+const SUPABASE_KEY = "sb_publishable_8IljIhmgRaO3JCMLNpTyvA_e-xzWXzz";
 
 const { createClient } = supabase;
-
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
@@ -26,11 +21,15 @@ const dashboard = $("dashboard");
 const loginForm = $("loginForm");
 const loginMessage = $("loginMessage");
 const logoutButton = $("logoutButton");
-
 const mainMenu = $("mainMenu");
 
 let currentUser = null;
 let currentPartner = null;
+
+// التحكم في إظهار وإخفاء إجمالي المدفوعات
+let isTotalVisible = false;
+let actualTotalText = "";
+let balanceToggleButton = null;
 
 
 // =====================================
@@ -47,20 +46,67 @@ function escapeHTML(value) {
   })[char]);
 }
 
-
 function showMessage(element, message, success = false) {
   if (!element) return;
-
   element.textContent = message;
   element.classList.toggle("success", success);
 }
-
 
 function formatAmount(amount) {
   return Number(amount || 0).toLocaleString("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2
   }) + " جنيه";
+}
+
+
+// =====================================
+// إظهار وإخفاء إجمالي المدفوعات
+// =====================================
+
+function updateBalanceVisibility() {
+  const totalElement = $("totalAmount");
+  if (!totalElement) return;
+
+  totalElement.textContent = isTotalVisible
+    ? actualTotalText
+    : "••••••••";
+
+  if (balanceToggleButton) {
+    balanceToggleButton.textContent = isTotalVisible
+      ? "إخفاء الرصيد"
+      : "إظهار الرصيد";
+  }
+}
+
+function setupBalanceToggle() {
+  const totalElement = $("totalAmount");
+
+  if (!totalElement || balanceToggleButton) return;
+
+  balanceToggleButton = document.createElement("button");
+  balanceToggleButton.type = "button";
+  balanceToggleButton.textContent = "إظهار الرصيد";
+
+  balanceToggleButton.style.cssText = `
+    margin: 8px;
+    padding: 8px 16px;
+    border: 1px solid #c5a45b;
+    border-radius: 8px;
+    background: #123b35;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  `;
+
+  totalElement.insertAdjacentElement("afterend", balanceToggleButton);
+
+  balanceToggleButton.addEventListener("click", () => {
+    isTotalVisible = !isTotalVisible;
+    updateBalanceVisibility();
+  });
+
+  updateBalanceVisibility();
 }
 
 
@@ -72,7 +118,6 @@ function getToday() {
     .toISOString()
     .split("T")[0];
 }
-
 
 function setButtonLoading(button, loading, originalText) {
   if (!button) return;
@@ -88,12 +133,7 @@ function setButtonLoading(button, loading, originalText) {
   }
 }
 
-
 function makeFileName(file) {
-  const extension = file.name.includes(".")
-    ? file.name.split(".").pop().toLowerCase()
-    : "";
-
   const allowedExtensions = {
     "image/jpeg": "jpg",
     "image/png": "png",
@@ -103,13 +143,10 @@ function makeFileName(file) {
 
   const ext = allowedExtensions[file.type];
 
-  if (!ext) {
-    throw new Error("نوع الملف غير مسموح به.");
-  }
+  if (!ext) throw new Error("نوع الملف غير مسموح به.");
 
   return `${currentUser.id}/${crypto.randomUUID()}.${ext}`;
 }
-
 
 function validateReceipt(file) {
   if (!file) return;
@@ -130,12 +167,10 @@ function validateReceipt(file) {
   }
 }
 
-
 async function uploadReceipt(file) {
   if (!file) return null;
 
   validateReceipt(file);
-
   const path = makeFileName(file);
 
   const { error } = await db.storage
@@ -147,10 +182,8 @@ async function uploadReceipt(file) {
     });
 
   if (error) throw error;
-
   return path;
 }
-
 
 async function getReceiptURL(path) {
   if (!path) return null;
@@ -167,7 +200,6 @@ async function getReceiptURL(path) {
   return data?.signedUrl || null;
 }
 
-
 async function deleteReceipt(path) {
   if (!path) return;
 
@@ -175,22 +207,17 @@ async function deleteReceipt(path) {
     .from("payment-receipts")
     .remove([path]);
 
-  if (error) {
-    console.error("Receipt deletion error:", error);
-  }
+  if (error) console.error("Receipt deletion error:", error);
 }
-
 
 function receiptHTML(url) {
   if (!url) return "";
 
   return `
-    <a
-      class="receipt-link"
-      href="${escapeHTML(url)}"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a class="receipt-link"
+       href="${escapeHTML(url)}"
+       target="_blank"
+       rel="noopener noreferrer">
       📎 عرض الإيصال
     </a>
   `;
@@ -207,23 +234,23 @@ function showLogin() {
 
   currentUser = null;
   currentPartner = null;
-}
 
+  isTotalVisible = false;
+  actualTotalText = "";
+  updateBalanceVisibility();
+}
 
 function showDashboard() {
   loginSection.hidden = true;
   dashboard.hidden = false;
-
   showMainMenu();
 }
-
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = $("email").value.trim();
   const password = $("password").value;
-
   const button = loginForm.querySelector('button[type="submit"]');
 
   showMessage(loginMessage, "");
@@ -238,23 +265,17 @@ loginForm.addEventListener("submit", async (event) => {
     if (error) throw error;
 
     currentUser = data.user;
-
     showDashboard();
 
   } catch (error) {
-    showMessage(
-      loginMessage,
-      error.message || "تعذر تسجيل الدخول."
-    );
+    showMessage(loginMessage, error.message || "تعذر تسجيل الدخول.");
   } finally {
     setButtonLoading(button, false, "تسجيل الدخول");
   }
 });
 
-
 logoutButton.addEventListener("click", async () => {
   const confirmed = confirm("هل تريد تسجيل الخروج؟");
-
   if (!confirmed) return;
 
   const { error } = await db.auth.signOut();
@@ -264,13 +285,9 @@ logoutButton.addEventListener("click", async () => {
   }
 });
 
-
 db.auth.onAuthStateChange((event) => {
-  if (event === "SIGNED_OUT") {
-    showLogin();
-  }
+  if (event === "SIGNED_OUT") showLogin();
 });
-
 
 async function checkSession() {
   const { data, error } = await db.auth.getSession();
@@ -302,7 +319,6 @@ function showMainMenu() {
   });
 }
 
-
 function openSection(sectionId) {
   mainMenu.hidden = true;
 
@@ -310,30 +326,17 @@ function openSection(sectionId) {
     section.hidden = section.id !== sectionId;
   });
 
-  if (sectionId === "equipmentSection") {
-    loadEquipment();
-  }
-
-  if (sectionId === "vehiclesSection") {
-    loadVehicles();
-  }
-
-  if (sectionId === "partnersSection") {
-    loadPartner();
-  }
-
-  if (sectionId === "paymentsSection") {
-    loadPayments();
-  }
+  if (sectionId === "equipmentSection") loadEquipment();
+  if (sectionId === "vehiclesSection") loadVehicles();
+  if (sectionId === "partnersSection") loadPartner();
+  if (sectionId === "paymentsSection") loadPayments();
 }
-
 
 document.querySelectorAll(".menu-card").forEach((button) => {
   button.addEventListener("click", () => {
     openSection(button.dataset.section);
   });
 });
-
 
 document.querySelectorAll(".backToMenuButton").forEach((button) => {
   button.addEventListener("click", showMainMenu);
@@ -346,7 +349,6 @@ document.querySelectorAll(".backToMenuButton").forEach((button) => {
 
 const equipmentForm = $("equipmentForm");
 const equipmentList = $("equipmentList");
-
 
 async function loadEquipment() {
   equipmentList.innerHTML = "<p>جارٍ تحميل المعدات...</p>";
@@ -366,7 +368,6 @@ async function loadEquipment() {
   renderEquipment(data || []);
 }
 
-
 function renderEquipment(items) {
   if (!items.length) {
     equipmentList.innerHTML = "<p>لا توجد معدات مسجلة حتى الآن.</p>";
@@ -375,41 +376,18 @@ function renderEquipment(items) {
 
   equipmentList.innerHTML = items.map((item) => `
     <div class="record-item">
-
       <h4>${escapeHTML(item.name)}</h4>
-
-      <p class="record-price">
-        السعر: ${formatAmount(item.price)}
-      </p>
-
-      <p>
-        الوصف: ${escapeHTML(item.description || "لا يوجد وصف")}
-      </p>
-
+      <p class="record-price">السعر: ${formatAmount(item.price)}</p>
+      <p>الوصف: ${escapeHTML(item.description || "لا يوجد وصف")}</p>
       <div class="record-actions">
-
-        <button
-          type="button"
-          class="edit-record-btn"
-          data-id="${escapeHTML(item.id)}"
-        >
-          تعديل
-        </button>
-
-        <button
-          type="button"
-          class="delete-record-btn"
-          data-id="${escapeHTML(item.id)}"
-        >
-          حذف
-        </button>
-
+        <button type="button" class="edit-record-btn"
+          data-id="${escapeHTML(item.id)}">تعديل</button>
+        <button type="button" class="delete-record-btn"
+          data-id="${escapeHTML(item.id)}">حذف</button>
       </div>
-
     </div>
   `).join("");
 }
-
 
 equipmentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -427,21 +405,17 @@ equipmentForm.addEventListener("submit", async (event) => {
   setButtonLoading(button, true);
 
   try {
-    const { error } = await db
-      .from("project_equipment")
-      .insert({
-        user_id: currentUser.id,
-        name,
-        price,
-        description
-      });
+    const { error } = await db.from("project_equipment").insert({
+      user_id: currentUser.id,
+      name,
+      price,
+      description
+    });
 
     if (error) throw error;
 
     equipmentForm.reset();
-
     showMessage($("equipmentMessage"), "تمت إضافة المعدة بنجاح.", true);
-
     await loadEquipment();
 
   } catch (error) {
@@ -450,7 +424,6 @@ equipmentForm.addEventListener("submit", async (event) => {
     setButtonLoading(button, false, "إضافة المعدة");
   }
 });
-
 
 equipmentList.addEventListener("click", async (event) => {
   const editButton = event.target.closest(".edit-record-btn");
@@ -533,7 +506,6 @@ equipmentList.addEventListener("click", async (event) => {
 const vehicleForm = $("vehicleForm");
 const vehiclesList = $("vehiclesList");
 
-
 async function loadVehicles() {
   vehiclesList.innerHTML = "<p>جارٍ تحميل السيارات...</p>";
 
@@ -552,7 +524,6 @@ async function loadVehicles() {
   renderVehicles(data || []);
 }
 
-
 function renderVehicles(items) {
   if (!items.length) {
     vehiclesList.innerHTML = "<p>لا توجد سيارات مسجلة حتى الآن.</p>";
@@ -561,41 +532,18 @@ function renderVehicles(items) {
 
   vehiclesList.innerHTML = items.map((item) => `
     <div class="record-item">
-
       <h4>${escapeHTML(item.name)}</h4>
-
-      <p class="record-price">
-        السعر: ${formatAmount(item.price)}
-      </p>
-
-      <p>
-        الوصف: ${escapeHTML(item.description || "لا يوجد وصف")}
-      </p>
-
+      <p class="record-price">السعر: ${formatAmount(item.price)}</p>
+      <p>الوصف: ${escapeHTML(item.description || "لا يوجد وصف")}</p>
       <div class="record-actions">
-
-        <button
-          type="button"
-          class="edit-record-btn"
-          data-id="${escapeHTML(item.id)}"
-        >
-          تعديل
-        </button>
-
-        <button
-          type="button"
-          class="delete-record-btn"
-          data-id="${escapeHTML(item.id)}"
-        >
-          حذف
-        </button>
-
+        <button type="button" class="edit-record-btn"
+          data-id="${escapeHTML(item.id)}">تعديل</button>
+        <button type="button" class="delete-record-btn"
+          data-id="${escapeHTML(item.id)}">حذف</button>
       </div>
-
     </div>
   `).join("");
 }
-
 
 vehicleForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -613,21 +561,17 @@ vehicleForm.addEventListener("submit", async (event) => {
   setButtonLoading(button, true);
 
   try {
-    const { error } = await db
-      .from("project_vehicles")
-      .insert({
-        user_id: currentUser.id,
-        name,
-        price,
-        description
-      });
+    const { error } = await db.from("project_vehicles").insert({
+      user_id: currentUser.id,
+      name,
+      price,
+      description
+    });
 
     if (error) throw error;
 
     vehicleForm.reset();
-
     showMessage($("vehicleMessage"), "تمت إضافة السيارة بنجاح.", true);
-
     await loadVehicles();
 
   } catch (error) {
@@ -636,7 +580,6 @@ vehicleForm.addEventListener("submit", async (event) => {
     setButtonLoading(button, false, "إضافة السيارة");
   }
 });
-
 
 vehiclesList.addEventListener("click", async (event) => {
   const editButton = event.target.closest(".edit-record-btn");
@@ -720,7 +663,6 @@ const partnerSetupForm = $("partnerSetupForm");
 const partnerPaymentForm = $("partnerPaymentForm");
 const partnerPaymentsList = $("partnerPaymentsList");
 
-
 async function loadPartner() {
   $("partnerSetupCard").hidden = true;
   $("partnerContent").hidden = true;
@@ -749,7 +691,6 @@ async function loadPartner() {
 
   $("partnerSetupCard").hidden = true;
   $("partnerContent").hidden = false;
-
   $("partnerDisplayName").textContent = currentPartner.name;
 
   if (!$("partnerPaymentDate").value) {
@@ -758,7 +699,6 @@ async function loadPartner() {
 
   await loadPartnerPayments();
 }
-
 
 partnerSetupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -774,23 +714,15 @@ partnerSetupForm.addEventListener("submit", async (event) => {
   setButtonLoading(button, true);
 
   try {
-    const { error } = await db
-      .from("project_partners")
-      .insert({
-        user_id: currentUser.id,
-        name
-      });
+    const { error } = await db.from("project_partners").insert({
+      user_id: currentUser.id,
+      name
+    });
 
     if (error) throw error;
 
     partnerSetupForm.reset();
-
-    showMessage(
-      $("partnerSetupMessage"),
-      "تم حفظ بيانات الشريك بنجاح.",
-      true
-    );
-
+    showMessage($("partnerSetupMessage"), "تم حفظ بيانات الشريك بنجاح.", true);
     await loadPartner();
 
   } catch (error) {
@@ -833,8 +765,7 @@ async function loadPartnerPayments() {
   $("partnerTotal").textContent = formatAmount(total);
 
   if (!payments.length) {
-    partnerPaymentsList.innerHTML =
-      "<p>لا توجد دفعات مسجلة للشريك حتى الآن.</p>";
+    partnerPaymentsList.innerHTML = "<p>لا توجد دفعات مسجلة للشريك حتى الآن.</p>";
     return;
   }
 
@@ -843,43 +774,17 @@ async function loadPartnerPayments() {
 
     return `
       <div class="payment-item">
-
         <h4>دفعة الشريك</h4>
-
-        <p class="payment-amount">
-          المبلغ: ${formatAmount(item.amount)}
-        </p>
-
-        <p>
-          التاريخ: ${escapeHTML(item.payment_date)}
-        </p>
-
-        <p>
-          البيان: ${escapeHTML(item.description || "بدون بيان")}
-        </p>
-
+        <p class="payment-amount">المبلغ: ${formatAmount(item.amount)}</p>
+        <p>التاريخ: ${escapeHTML(item.payment_date)}</p>
+        <p>البيان: ${escapeHTML(item.description || "بدون بيان")}</p>
         ${receiptHTML(receiptURL)}
-
         <div class="record-actions">
-
-          <button
-            type="button"
-            class="edit-partner-payment-btn"
-            data-id="${escapeHTML(item.id)}"
-          >
-            تعديل
-          </button>
-
-          <button
-            type="button"
-            class="delete-partner-payment-btn"
-            data-id="${escapeHTML(item.id)}"
-          >
-            حذف
-          </button>
-
+          <button type="button" class="edit-partner-payment-btn"
+            data-id="${escapeHTML(item.id)}">تعديل</button>
+          <button type="button" class="delete-partner-payment-btn"
+            data-id="${escapeHTML(item.id)}">حذف</button>
         </div>
-
       </div>
     `;
   }));
@@ -918,39 +823,27 @@ partnerPaymentForm.addEventListener("submit", async (event) => {
   try {
     validateReceipt(file);
 
-    if (file) {
-      uploadedPath = await uploadReceipt(file);
-    }
+    if (file) uploadedPath = await uploadReceipt(file);
 
-    const { error } = await db
-      .from("partner_payments")
-      .insert({
-        user_id: currentUser.id,
-        partner_id: currentPartner.id,
-        amount,
-        payment_date: paymentDate,
-        description,
-        receipt_path: uploadedPath
-      });
+    const { error } = await db.from("partner_payments").insert({
+      user_id: currentUser.id,
+      partner_id: currentPartner.id,
+      amount,
+      payment_date: paymentDate,
+      description,
+      receipt_path: uploadedPath
+    });
 
     if (error) throw error;
 
     partnerPaymentForm.reset();
     $("partnerPaymentDate").value = getToday();
 
-    showMessage(
-      $("partnerPaymentMessage"),
-      "تمت إضافة دفعة الشريك بنجاح.",
-      true
-    );
-
+    showMessage($("partnerPaymentMessage"), "تمت إضافة دفعة الشريك بنجاح.", true);
     await loadPartnerPayments();
 
   } catch (error) {
-    if (uploadedPath) {
-      await deleteReceipt(uploadedPath);
-    }
-
+    if (uploadedPath) await deleteReceipt(uploadedPath);
     showMessage($("partnerPaymentMessage"), error.message);
   } finally {
     setButtonLoading(button, false, "إضافة دفعة الشريك");
@@ -1047,10 +940,7 @@ partnerPaymentsList.addEventListener("click", async (event) => {
       return;
     }
 
-    if (item.receipt_path) {
-      await deleteReceipt(item.receipt_path);
-    }
-
+    if (item.receipt_path) await deleteReceipt(item.receipt_path);
     await loadPartnerPayments();
   }
 });
@@ -1066,7 +956,6 @@ const paymentForm = $("paymentForm");
 const paymentsList = $("paymentsList");
 const paymentFormContainer = $("paymentFormContainer");
 
-
 $("togglePaymentFormButton").addEventListener("click", () => {
   paymentFormContainer.hidden = !paymentFormContainer.hidden;
 
@@ -1074,7 +963,6 @@ $("togglePaymentFormButton").addEventListener("click", () => {
     $("paymentDate").value = getToday();
   }
 });
-
 
 async function loadPayments() {
   paymentsList.innerHTML = "<p>جارٍ تحميل المدفوعات...</p>";
@@ -1098,11 +986,12 @@ async function loadPayments() {
     0
   );
 
-  $("totalAmount").textContent = formatAmount(total);
+  // حفظ الإجمالي وتحديث عرضه حسب حالة الإخفاء أو الإظهار
+  actualTotalText = formatAmount(total);
+  updateBalanceVisibility();
 
   await renderPayments();
 }
-
 
 async function renderPayments() {
   if (!allPayments.length) {
@@ -1115,43 +1004,17 @@ async function renderPayments() {
 
     return `
       <div class="payment-item">
-
         <h4>دفعة مالية</h4>
-
-        <p class="payment-amount">
-          المبلغ: ${formatAmount(item.amount)}
-        </p>
-
-        <p>
-          التاريخ: ${escapeHTML(item.payment_date)}
-        </p>
-
-        <p>
-          البيان: ${escapeHTML(item.description || "بدون بيان")}
-        </p>
-
+        <p class="payment-amount">المبلغ: ${formatAmount(item.amount)}</p>
+        <p>التاريخ: ${escapeHTML(item.payment_date)}</p>
+        <p>البيان: ${escapeHTML(item.description || "بدون بيان")}</p>
         ${receiptHTML(receiptURL)}
-
         <div class="record-actions">
-
-          <button
-            type="button"
-            class="edit-payment-btn"
-            data-id="${escapeHTML(item.id)}"
-          >
-            تعديل
-          </button>
-
-          <button
-            type="button"
-            class="delete-payment-btn"
-            data-id="${escapeHTML(item.id)}"
-          >
-            حذف
-          </button>
-
+          <button type="button" class="edit-payment-btn"
+            data-id="${escapeHTML(item.id)}">تعديل</button>
+          <button type="button" class="delete-payment-btn"
+            data-id="${escapeHTML(item.id)}">حذف</button>
         </div>
-
       </div>
     `;
   }));
@@ -1185,40 +1048,28 @@ paymentForm.addEventListener("submit", async (event) => {
   try {
     validateReceipt(file);
 
-    if (file) {
-      uploadedPath = await uploadReceipt(file);
-    }
+    if (file) uploadedPath = await uploadReceipt(file);
 
-    const { error } = await db
-      .from("payments")
-      .insert({
-        user_id: currentUser.id,
-        amount,
-        payment_date: paymentDate,
-        description,
-        receipt_path: uploadedPath
-      });
+    const { error } = await db.from("payments").insert({
+      user_id: currentUser.id,
+      amount,
+      payment_date: paymentDate,
+      description,
+      receipt_path: uploadedPath
+    });
 
     if (error) throw error;
 
     paymentForm.reset();
     $("paymentDate").value = getToday();
 
-    showMessage(
-      $("paymentMessage"),
-      "تم حفظ الدفعة بنجاح.",
-      true
-    );
-
+    showMessage($("paymentMessage"), "تم حفظ الدفعة بنجاح.", true);
     paymentFormContainer.hidden = true;
 
     await loadPayments();
 
   } catch (error) {
-    if (uploadedPath) {
-      await deleteReceipt(uploadedPath);
-    }
-
+    if (uploadedPath) await deleteReceipt(uploadedPath);
     showMessage($("paymentMessage"), error.message);
   } finally {
     setButtonLoading(button, false, "حفظ الدفعة");
@@ -1311,10 +1162,7 @@ paymentsList.addEventListener("click", async (event) => {
       return;
     }
 
-    if (item.receipt_path) {
-      await deleteReceipt(item.receipt_path);
-    }
-
+    if (item.receipt_path) await deleteReceipt(item.receipt_path);
     await loadPayments();
   }
 });
@@ -1327,7 +1175,6 @@ paymentsList.addEventListener("click", async (event) => {
 $("printButton").addEventListener("click", () => {
   window.print();
 });
-
 
 $("printPartnerButton").addEventListener("click", () => {
   window.print();
@@ -1345,5 +1192,8 @@ if (!$("paymentDate").value) {
 if (!$("partnerPaymentDate").value) {
   $("partnerPaymentDate").value = getToday();
 }
+
+// إنشاء زر إظهار وإخفاء الرصيد
+setupBalanceToggle();
 
 checkSession();
